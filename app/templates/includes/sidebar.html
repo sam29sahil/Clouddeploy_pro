@@ -1,0 +1,91 @@
+<aside class="sidebar">
+
+    <div class="sidebar-logo">
+
+        <div class="logo-icon">
+            <i class="bi bi-cloud-fill"></i>
+        </div>
+
+        <div>
+
+            <h3>CloudDeploy <span>Pro</span></h3>
+
+            <p>Enterprise DevOps</p>
+
+        </div>
+
+    </div>
+
+    <nav class="sidebar-nav">
+
+        <a href="{{ url_for('dashboard.index') }}" class="nav-item active">
+            <i class="bi bi-grid-1x2-fill"></i>
+            Dashboard
+        </a>
+
+        <a href="{{ url_for('projects.index') }}" class="nav-item">
+            <i class="bi bi-folder-fill"></i>
+            Projects
+        </a>
+
+        <a href="{{ url_for('deployments.index') }}" class="nav-item">
+            <i class="bi bi-box-seam-fill"></i>
+            Deployments
+        </a>
+
+        <a href="{{ url_for('docker.index') }}" class="nav-item">
+    <i class="bi bi-box-seam"></i>
+    Docker
+</a>
+
+
+    <a href="{{ url_for('cloud.index') }}" class="nav-item">
+
+        <i class="bi bi-cloud-fill"></i>
+        Cloud
+    </a>
+
+
+        <a href="{{ url_for('monitoring.index') }}" class="nav-item">
+            <i class="bi bi-speedometer2"></i>
+            Monitoring
+        </a>
+
+        <a href="{{ url_for('reports.index') }}" class="nav-item">
+            <i class="bi bi-file-earmark-text-fill"></i>
+            Reports
+        </a>
+        
+        <a href="{{ url_for('settings.index') }}" class="nav-item">
+            <i class="bi bi-gear-fill"></i>
+            <span>Settings</span>
+        </a>
+
+        <a href="{{ url_for('auth.logout') }}" class="nav-item">
+    <i class="bi bi-box-arrow-right"></i>
+    <span>Logout</span>
+</a>
+    
+    
+
+    </nav>
+
+    <div class="sidebar-footer">
+
+        <div class="footer-avatar">
+
+            {{ current_user.name[0] }}
+
+        </div>
+
+        <div>
+
+            <strong>{{ current_user.name }}</strong>
+
+            <small>{{ current_user.email }}</small>
+
+        </div>
+
+    </div>
+
+</aside>

@@ -1,0 +1,331 @@
+{% extends "layouts/dashboard_base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+
+<div class="dashboard-content">
+
+   <section class="hero-banner">
+
+    <div>
+
+        <span class="hero-badge">
+
+            <i class="bi bi-lightning-charge-fill"></i>
+
+            Enterprise Dashboard
+
+        </span>
+
+        <h1>
+
+            Welcome back,
+            {{ current_user.name }}
+
+        </h1>
+
+        <p>
+
+            Monitor your infrastructure, deployments,
+            Docker containers and cloud resources
+            from one unified dashboard.
+
+        </p>
+
+    </div>
+
+    <div class="hero-actions">
+
+        <a href="{{ url_for('projects.index') }}"
+           class="btn btn-primary">
+
+            <i class="bi bi-folder-fill"></i>
+
+            Projects
+
+        </a>
+
+        <a href="{{ url_for('deployments.index') }}"
+           class="btn btn-success">
+
+            <i class="bi bi-rocket-takeoff-fill"></i>
+
+            Deploy
+
+        </a>
+
+    </div>
+
+</section>
+    <!-- Statistics -->
+
+    <div class="stats-grid">
+
+        {% with
+            title="Projects",
+            value=project_count,
+            icon="bi bi-folder-fill",
+            color="blue",
+            trend="Database",
+            trend_color="",
+            description="Stored Projects"
+        %}
+            {% include "includes/stat_card.html" %}
+        {% endwith %}
+
+        {% with
+            title="Deployments",
+            value=deployment_count,
+            icon="bi bi-rocket-takeoff-fill",
+            color="green",
+            trend="History",
+            trend_color="",
+            description="Completed Deployments"
+        %}
+            {% include "includes/stat_card.html" %}
+        {% endwith %}
+
+        {% with
+            title="Docker",
+            value=docker_running,
+            icon="bi bi-box-seam-fill",
+            color="cyan",
+            trend=docker_total ~ " Total",
+            trend_color="",
+            description="Running Containers"
+        %}
+            {% include "includes/stat_card.html" %}
+        {% endwith %}
+
+        {% with
+            title="AWS",
+            value="Offline",
+            icon="bi bi-cloud-fill",
+            color="orange",
+            trend="Coming Soon",
+            trend_color="red",
+            description="AWS Integration"
+        %}
+            {% include "includes/stat_card.html" %}
+        {% endwith %}
+
+    </div>
+
+    <div class="dashboard-panels">
+            <!-- =========================
+         System Health
+    ========================== -->
+
+    <div class="panel">
+
+        <div class="panel-header">
+
+            <h4>System Health</h4>
+
+            <span class="status-badge success">
+                Live
+            </span>
+
+        </div>
+
+        <!-- CPU -->
+
+        <div class="health-item">
+
+            <span>CPU Usage</span>
+
+            <strong>{{ stats.cpu }}%</strong>
+
+        </div>
+
+        <div class="progress-bar">
+
+            <div class="progress-fill"
+
+                style="width: {{ stats.cpu }}%;">
+
+            </div>
+
+        </div>
+
+        <!-- Memory -->
+
+        <div class="health-item">
+
+            <span>Memory</span>
+
+            <strong>{{ stats.memory }}%</strong>
+
+        </div>
+
+        <div class="progress-bar">
+
+            <div class="progress-fill blue-fill"
+
+                style="width: {{ stats.memory }}%;">
+
+            </div>
+
+        </div>
+
+        <!-- Disk -->
+
+        <div class="health-item">
+
+            <span>Disk</span>
+
+            <strong>{{ stats.disk }}%</strong>
+
+        </div>
+
+        <div class="progress-bar">
+
+            <div class="progress-fill green-fill"
+
+                style="width: {{ stats.disk }}%;">
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         Docker Status
+    ========================== -->
+
+    <div class="panel">
+
+        <div class="panel-header">
+
+            <h4>Docker Status</h4>
+
+        </div>
+
+        <div class="health-item">
+
+            <span>Total Containers</span>
+
+            <strong>{{ docker_total }}</strong>
+
+        </div>
+
+        <div class="health-item">
+
+            <span>Running</span>
+
+            <strong>{{ docker_running }}</strong>
+
+        </div>
+
+        <div class="health-item">
+
+            <span>Engine</span>
+
+            <strong style="color:#22C55E;">
+
+                Online
+
+            </strong>
+
+        </div>
+
+        <br>
+
+        <a href="{{ url_for('docker.index') }}"
+
+           class="btn btn-primary">
+
+            Manage Containers
+
+        </a>
+
+    </div>
+
+        <!-- =========================
+         Recent Activity
+    ========================== -->
+
+    <div class="panel">
+
+        <div class="panel-header">
+
+            <h4>Recent Activity</h4>
+
+            <span>Today</span>
+
+        </div>
+
+        <hr>
+
+        <div class="health-item">
+
+            <span>Network Sent</span>
+
+            <strong>{{ stats.network_sent }} MB</strong>
+
+        </div>
+
+        <div class="health-item">
+
+            <span>Network Received</span>
+
+            <strong>{{ stats.network_recv }} MB</strong>
+
+        </div>
+
+        <ul class="activity-list">
+
+            <li>
+                <span class="activity-dot green"></span>
+                Docker Engine Connected
+            </li>
+
+            <li>
+                <span class="activity-dot blue"></span>
+                PostgreSQL Connected
+            </li>
+
+            <li>
+                <span class="activity-dot cyan"></span>
+                Dashboard Loaded Successfully
+            </li>
+
+            <li>
+                <span class="activity-dot orange"></span>
+                Monitoring Service Active
+            </li>
+
+        </ul>
+
+    </div>
+
+
+    <!-- =========================
+         Recent Deployments
+    ========================== -->
+
+    <div class="panel">
+
+        <div class="panel-header">
+
+            <h4>Recent Deployments</h4>
+
+            <a href="{{ url_for('deployments.index') }}">
+                View All
+            </a>
+
+        </div>
+
+        {% include "includes/deployment_table.html" %}
+
+    </div>
+
+</div>
+<hr style="margin:4px 0;">
+
+
+
+{% endblock %}

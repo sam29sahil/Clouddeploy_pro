@@ -1,0 +1,128 @@
+{% extends "layouts/base.html" %}
+
+{% block content %}
+
+<div class="bg-glow"></div>
+<div class="grid-overlay"></div>
+
+
+<!-- HERO -->
+<section class="hero">
+  <div>
+    <span class="eyebrow"><span class="dot"></span> All systems operational — v2.4.0 live</span>
+    <h1 class="headline">Deploy Faster.<br>Manage <span class="grad">Smarter.</span></h1>
+    <p class="sub">Enterprise Cloud Deployment &amp; DevOps Automation Platform built for modern development teams. Ship containers, manage infrastructure, and monitor production — all from one console.</p>
+    <div class="hero-actions">
+      <a href="#get-started" class="btn btn-primary btn-lg">Get Started →</a>
+      <a href="#docs" class="btn btn-ghost btn-lg">View Documentation</a>
+    </div>
+    <div class="trust-row">
+      <div class="avatars"><span></span><span></span><span></span><span></span></div>
+      Trusted by engineering teams shipping 100+ deployments a week
+    </div>
+  </div>
+
+  <div class="hero-art">
+    <div class="cloud-scene">
+      <svg class="cloud-svg float" width="220" height="130" viewBox="0 0 220 130" fill="none">
+        <ellipse cx="110" cy="70" rx="90" ry="42" fill="url(#g1)" fill-opacity="0.9"/>
+        <ellipse cx="70" cy="55" rx="50" ry="34" fill="url(#g1)" fill-opacity="0.75"/>
+        <ellipse cx="150" cy="50" rx="55" ry="36" fill="url(#g1)" fill-opacity="0.75"/>
+        <defs>
+          <linearGradient id="g1" x1="0" y1="0" x2="220" y2="130" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#3B82F6"/><stop offset="1" stop-color="#38BDF8"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      <div class="deploy-console">
+        <div class="console-head">
+          <span style="background:#EF4444"></span><span style="background:#F59E0B"></span><span style="background:#22C55E"></span>
+        </div>
+        <div class="console-line mono">$ clouddeploy push <span class="path">--env=production</span></div>
+        <div class="console-line mono"><span class="ok">✓</span> Building Docker image... done (12.4s)</div>
+        <div class="console-line mono"><span class="ok">✓</span> Pushed to ECR &nbsp; <span class="ok">✓</span> Rolled out to 3 nodes</div>
+        <div class="console-line mono">Deployment healthy — 99.98% uptime<span class="cursor-blink"></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TECH STRIP -->
+<div class="tech-strip">
+  <div class="tech-inner">
+    <span class="tech-label">Built to work with</span>
+    <span class="tech-item">🐍 Python</span>
+    <span class="tech-item">⚗️ Flask</span>
+    <span class="tech-item">🐳 Docker</span>
+    <span class="tech-item">🐙 GitHub</span>
+    <span class="tech-item">🐘 PostgreSQL</span>
+    <span class="tech-item">☁️ AWS</span>
+    <span class="tech-item">🐧 Linux</span>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<section class="section" id="features">
+  <div class="section-head">
+    <span class="section-tag">Platform</span>
+    <h2 class="section-title">Everything your infrastructure needs</h2>
+    <p class="section-sub">From container builds to production monitoring, CloudDeploy Pro replaces a dozen disconnected tools with one control plane.</p>
+  </div>
+  <div class="feature-grid">
+    <div class="feature-card">
+      <div class="feature-icon icon-blue">🐳</div>
+      <h3>Docker Deployment</h3>
+      <p>Build, tag, and ship containers automatically on every push, with zero-downtime rollouts across your fleet.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon icon-sky">🐙</div>
+      <h3>GitHub Integration</h3>
+      <p>Connect a repository once. Every branch, pull request, and merge triggers the pipeline you define.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon icon-green">📊</div>
+      <h3>Cloud Monitoring</h3>
+      <p>Real-time CPU, memory, disk, and network telemetry across every server, with alerts before users notice.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon icon-amber">☁️</div>
+      <h3>AWS Deployment</h3>
+      <p>Provision EC2, manage load balancers, and scale infrastructure directly from your dashboard.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon icon-blue">⚙️</div>
+      <h3>CI/CD Automation</h3>
+      <p>Define build, test, and deploy stages once. CloudDeploy Pro runs them consistently, every time.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon icon-sky">📄</div>
+      <h3>Deployment Reports</h3>
+      <p>Exportable analytics on build times, success rates, and rollback history for every project.</p>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-band" id="stats">
+  <div class="stats-inner">
+    <div class="stat"><div class="num">100+</div><div class="label">Deployments Shipped</div></div>
+    <div class="stat"><div class="num">99.9%</div><div class="label">Platform Uptime</div></div>
+    <div class="stat"><div class="num">50+</div><div class="label">Projects Managed</div></div>
+  </div>
+</div>
+
+<!-- CTA -->
+<section class="section" style="padding-bottom:0;">
+  <div class="cta-band" id="get-started">
+    <h2>Ship your next deployment in minutes</h2>
+    <p>Connect a repository, choose a target, and let CloudDeploy Pro handle the rest.</p>
+    <div class="cta-actions">
+      <a href="#" class="btn btn-primary btn-lg">Get Started →</a>
+      <a href="#docs" class="btn btn-ghost btn-lg">View Documentation</a>
+    </div>
+  </div>
+</section>
+
+
+
+{% endblock %}

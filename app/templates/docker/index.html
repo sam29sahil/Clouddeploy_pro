@@ -1,0 +1,255 @@
+{% extends "layouts/dashboard_base.html" %}
+
+{% block title %}Docker{% endblock %}
+
+{% block content %}
+
+<div class="dashboard-content">
+
+    <section class="overview">
+
+        <h3>Docker Containers</h3>
+
+        <p>
+
+            Manage your Docker containers in real time.
+
+        </p>
+
+    </section>
+
+    <div class="panel">
+
+        <div class="panel-header">
+
+            <h4>
+
+                Running Containers
+
+            </h4>
+
+        </div>
+
+        <div
+            style="
+                display:flex;
+                justify-content:space-between;
+                align-items:center;
+                margin-bottom:20px;
+            ">
+
+            <form
+                method="GET"
+                style="
+                    display:flex;
+                    gap:10px;
+                    width:420px;
+                ">
+
+                <input
+                    type="text"
+                    name="search"
+                    class="form-control"
+                    placeholder="Search containers..."
+                    value="{{ search }}">
+
+                <button
+                    class="btn btn-primary">
+
+                    <i class="bi bi-search"></i>
+
+                </button>
+
+                {% if search %}
+
+                <a
+                    href="{{ url_for('docker.index') }}"
+                    class="btn btn-secondary">
+
+                    Clear
+
+                </a>
+
+                {% endif %}
+
+            </form>
+
+            <strong>
+
+                {{ containers|length }} Container(s)
+
+            </strong>
+
+        </div>
+
+        <table class="deploy-table">
+
+            <thead>
+
+                <tr>
+
+                    <th>Name</th>
+
+                    <th>Container ID</th>
+
+                    <th>Image</th>
+
+                    <th>Ports</th>
+
+                    <th>Created</th>
+
+                    <th>Status</th>
+
+                    <th>Actions</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+            {% for container in containers %}
+
+                <tr>
+
+                    <td>
+
+                        {{ container.name }}
+
+                    </td>
+
+                    <td>
+
+                        <code>
+
+                            {{ container.id[:12] }}
+
+                        </code>
+
+                    </td>
+
+                    <td>
+
+                        {{ container.image }}
+
+                    </td>
+                                        <td>
+
+                        {% if container.ports %}
+
+                            {% for port, value in container.ports.items() %}
+
+                                <span class="badge bg-secondary">
+
+                                    {{ port }}
+
+                                </span>
+
+                            {% endfor %}
+
+                        {% else %}
+
+                            -
+
+                        {% endif %}
+
+                    </td>
+
+                    <td>
+
+                        {{ container.created }}
+
+                    </td>
+
+                    <td>
+
+                        {% if container.status == "running" %}
+
+                            <span class="badge bg-success">
+
+                                Running
+
+                            </span>
+
+                        {% else %}
+
+                            <span class="badge bg-danger">
+
+                                {{ container.status|capitalize }}
+
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+                    <td>
+
+                        {% if container.status == "running" %}
+
+                            <a href="{{ url_for('docker.stop', container_id=container.id) }}"
+                               class="btn btn-danger btn-sm">
+
+                                <i class="bi bi-stop-fill"></i>
+
+                                Stop
+
+                            </a>
+
+                            <a href="{{ url_for('docker.restart', container_id=container.id) }}"
+                               class="btn btn-warning btn-sm">
+
+                                <i class="bi bi-arrow-repeat"></i>
+
+                                Restart
+
+                            </a>
+
+                        {% else %}
+
+                            <a href="{{ url_for('docker.start', container_id=container.id) }}"
+                               class="btn btn-success btn-sm">
+
+                                <i class="bi bi-play-fill"></i>
+
+                                Start
+
+                            </a>
+
+                        {% endif %}
+
+                        <a href="{{ url_for('docker.details', container_id=container.id) }}"
+                           class="btn btn-info btn-sm">
+
+                            <i class="bi bi-info-circle-fill"></i>
+
+                            Details
+
+                        </a>
+
+                    </td>
+
+                </tr>
+                            {% else %}
+
+                <tr>
+
+                    <td colspan="7" class="text-center">
+
+                        No Docker containers found.
+
+                    </td>
+
+                </tr>
+
+            {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

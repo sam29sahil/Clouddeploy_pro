@@ -1,0 +1,503 @@
+{% extends "layouts/dashboard_base.html" %}
+
+{% block title %}Monitoring{% endblock %}
+
+{% block content %}
+
+<div class="dashboard-content">
+
+<section class="hero-banner">
+
+    <div>
+
+        <span class="hero-badge">
+
+            <i class="bi bi-cpu-fill"></i>
+
+            Live Monitoring
+
+        </span>
+
+        <h1>
+
+            System Monitoring
+
+        </h1>
+
+        <p>
+
+            Monitor your infrastructure, Docker containers,
+            CPU, Memory, Disk and Network in real time.
+
+        </p>
+
+    </div>
+
+    <div class="hero-actions">
+
+        <a href="{{ url_for('reports.system_report') }}"
+           class="btn btn-warning">
+
+            <i class="bi bi-file-earmark-pdf-fill"></i>
+
+            System Report
+
+        </a>
+
+        <a href="{{ url_for('docker.index') }}"
+           class="btn btn-primary">
+
+            <i class="bi bi-box-seam-fill"></i>
+
+            Docker
+
+        </a>
+
+    </div>
+
+</section>
+
+<!-- ==========================
+        Monitoring Cards
+========================== -->
+
+<div class="stats-grid">
+
+{% with
+title="CPU",
+value=stats.cpu ~ "%",
+icon="bi bi-cpu-fill",
+color="blue",
+trend="Live",
+trend_color="",
+description="Processor Usage"
+%}
+{% include "includes/stat_card.html" %}
+{% endwith %}
+
+{% with
+title="Memory",
+value=stats.memory ~ "%",
+icon="bi bi-memory",
+color="green",
+trend="RAM",
+trend_color="",
+description="Memory Usage"
+%}
+{% include "includes/stat_card.html" %}
+{% endwith %}
+
+{% with
+title="Disk",
+value=stats.disk ~ "%",
+icon="bi bi-hdd-fill",
+color="cyan",
+trend="Storage",
+trend_color="",
+description="Disk Usage"
+%}
+{% include "includes/stat_card.html" %}
+{% endwith %}
+
+{% with
+title="Docker",
+value=docker_running,
+icon="bi bi-box-seam-fill",
+color="orange",
+trend=docker_total ~ " Total",
+trend_color="",
+description="Running Containers"
+%}
+{% include "includes/stat_card.html" %}
+{% endwith %}
+
+</div>
+
+<div class="dashboard-panels">
+    <!-- =========================
+     System Health
+========================= -->
+
+<div class="panel">
+
+    <div class="panel-header">
+
+        <h4>System Health</h4>
+
+        <span class="status-badge success">
+            Live
+        </span>
+
+    </div>
+
+    <!-- CPU -->
+
+    <div class="health-item">
+
+        <span>CPU Usage</span>
+
+        <strong>{{ stats.cpu }}%</strong>
+
+    </div>
+
+    <div class="progress-bar">
+
+        <div class="progress-fill"
+             style="width: {{ stats.cpu }}%;">
+        </div>
+
+    </div>
+
+    <!-- Memory -->
+
+    <div class="health-item">
+
+        <span>Memory Usage</span>
+
+        <strong>{{ stats.memory }}%</strong>
+
+    </div>
+
+    <div class="progress-bar">
+
+        <div class="progress-fill blue-fill"
+             style="width: {{ stats.memory }}%;">
+        </div>
+
+    </div>
+
+    <!-- Disk -->
+
+    <div class="health-item">
+
+        <span>Disk Usage</span>
+
+        <strong>{{ stats.disk }}%</strong>
+
+    </div>
+
+    <div class="progress-bar">
+
+        <div class="progress-fill green-fill"
+             style="width: {{ stats.disk }}%;">
+        </div>
+
+    </div>
+
+    <div class="health-item">
+
+        <span>Status</span>
+
+        {% if stats.cpu < 70 and stats.memory < 80 %}
+            <strong style="color:#22C55E;">Healthy</strong>
+        {% elif stats.cpu < 90 %}
+            <strong style="color:#F59E0B;">Warning</strong>
+        {% else %}
+            <strong style="color:#EF4444;">Critical</strong>
+        {% endif %}
+
+    </div>
+
+</div>
+
+<!-- =========================
+     Docker Status
+========================= -->
+
+<div class="panel">
+
+    <div class="panel-header">
+
+        <h4>Docker Status</h4>
+
+        <span class="status-badge success">
+            Online
+        </span>
+
+    </div>
+
+    <div class="health-item">
+
+        <span>Total Containers</span>
+
+        <strong>{{ docker_total }}</strong>
+
+    </div>
+
+    <div class="health-item">
+
+        <span>Running</span>
+
+        <strong style="color:#22C55E;">
+            {{ docker_running }}
+        </strong>
+
+    </div>
+
+    <div class="health-item">
+
+        <span>Stopped</span>
+
+        <strong style="color:#EF4444;">
+            {{ docker_stopped }}
+        </strong>
+
+    </div>
+
+    <div class="health-item">
+
+        <span>Engine</span>
+
+        <strong style="color:#22C55E;">
+            Connected
+        </strong>
+
+    </div>
+
+    <br>
+
+    <a href="{{ url_for('docker.index') }}"
+       class="btn btn-primary">
+
+        <i class="bi bi-box-seam-fill"></i>
+
+        Manage Containers
+
+    </a>
+
+</div>
+<!-- =========================
+     System Information
+========================= -->
+
+<div class="panel">
+
+    <div class="panel-header">
+
+        <h4>System Information</h4>
+
+        <span class="status-badge success">
+            Healthy
+        </span>
+
+    </div>
+
+    <div class="health-item">
+
+        <span>Operating System</span>
+
+        <strong>{{ system.os }}</strong>
+
+    </div>
+
+    <div class="health-item">
+
+        <span>Hostname</span>
+
+        <strong>{{ system.hostname }}</strong>
+
+    </div>
+
+    <div class="health-item">
+
+        <span>Processor</span>
+
+        <strong>{{ system.processor }}</strong>
+
+    </div>
+
+    <div class="health-item">
+
+        <span>Architecture</span>
+
+        <strong>{{ system.architecture }}</strong>
+
+    </div>
+
+    <div class="health-item">
+
+        <span>Python</span>
+
+        <strong>{{ system.python }}</strong>
+
+    </div>
+
+    <div class="health-item">
+
+        <span>Current Time</span>
+
+        <strong>{{ system.time }}</strong>
+
+    </div>
+
+</div>
+
+<!-- =========================
+     Network Activity
+========================= -->
+
+<div class="panel">
+
+    <div class="panel-header">
+
+        <h4>Network Activity</h4>
+
+        <span class="status-badge success">
+            Live
+        </span>
+
+    </div>
+
+    <div class="health-item">
+
+        <span>Network Sent</span>
+
+        <strong>{{ stats.network_sent }} MB</strong>
+
+    </div>
+
+    <div class="health-item">
+
+        <span>Network Received</span>
+
+        <strong>{{ stats.network_recv }} MB</strong>
+
+    </div>
+
+    <hr>
+
+    <ul class="activity-list">
+
+        <li>
+
+            <span class="activity-dot green"></span>
+
+            Monitoring Service Running
+
+        </li>
+
+        <li>
+
+            <span class="activity-dot blue"></span>
+
+            CPU Updated
+
+        </li>
+
+        <li>
+
+            <span class="activity-dot cyan"></span>
+
+            Memory Updated
+
+        </li>
+
+        <li>
+
+            <span class="activity-dot orange"></span>
+
+            Docker Engine Connected
+
+        </li>
+
+    </ul>
+
+</div>
+<div class="panel" style="grid-column:1 / -1;">
+
+    <div class="panel-header">
+
+        <h4>Docker Containers</h4>
+
+    </div>
+
+    {% if containers %}
+
+    <table class="deploy-table">
+
+        <thead>
+
+            <tr>
+
+                <th>Name</th>
+
+                <th>Image</th>
+
+                <th>Status</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+        {% for container in containers %}
+
+            <tr>
+
+                <td>{{ container.name }}</td>
+
+                <td>
+
+                    {% if container.image.tags %}
+                        {{ container.image.tags[0] }}
+                    {% else %}
+                        Unknown
+                    {% endif %}
+
+                </td>
+
+                <td>
+
+                    {% if "running" in container.status.lower() %}
+
+                        <span class="status success">
+
+                            Running
+
+                        </span>
+
+                    {% else %}
+
+                        <span class="status failed">
+
+                            Stopped
+
+                        </span>
+
+                    {% endif %}
+
+                </td>
+
+            </tr>
+
+        {% endfor %}
+
+        </tbody>
+
+    </table>
+
+    {% else %}
+
+        <p style="color:#94A3B8;">
+
+            No Docker containers found.
+
+        </p>
+
+    {% endif %}
+
+</div>
+</div>
+
+<script>
+
+setTimeout(function(){
+
+    location.reload();
+
+},5000);
+
+</script>
+
+{% endblock %}

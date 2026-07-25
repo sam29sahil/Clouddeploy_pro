@@ -1,0 +1,188 @@
+{% extends "layouts/dashboard_base.html" %}
+
+{% block title %}Cloud{% endblock %}
+
+{% block content %}
+
+<div class="dashboard-content">
+
+<section class="hero-banner">
+
+    <div>
+
+        <span class="hero-badge">
+
+            <i class="bi bi-cloud-fill"></i>
+
+            Enterprise Cloud
+
+        </span>
+
+        <h1>
+
+            Cloud Management
+
+        </h1>
+
+        <p>
+
+            Manage multiple cloud providers from one centralized dashboard.
+
+        </p>
+
+    </div>
+
+</section>
+
+<div class="stats-grid">
+
+{% for provider in providers %}
+
+<div class="stat-card">
+
+    <div class="stat-icon blue">
+
+        <i class="bi bi-cloud-fill"></i>
+
+    </div>
+
+    <div class="stat-content">
+
+        <h4>
+
+            {{ provider.name }}
+
+        </h4>
+
+        <h2>
+
+            {{ provider.status }}
+
+        </h2>
+
+        <p>
+
+            {{ provider.description }}
+
+        </p>
+
+    </div>
+
+</div>
+
+{% endfor %}
+
+</div>
+<div class="dashboard-panels">
+
+<div class="panel">
+
+    <div class="panel-header">
+
+        <h4>
+
+            Cloud Providers
+
+        </h4>
+
+    </div>
+
+    <table class="deploy-table">
+
+        <thead>
+
+            <tr>
+
+                <th>Provider</th>
+
+                <th>Status</th>
+
+                <th>Description</th>
+
+                <th>Action</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+        {% for provider in providers %}
+
+        <tr>
+
+            <td>
+
+                {{ provider.name }}
+
+            </td>
+
+            <td>
+
+                {% if provider.available %}
+
+                <span class="badge bg-success">
+
+                    Connected
+
+                </span>
+
+                {% else %}
+
+                <span class="badge bg-secondary">
+
+                    Coming Soon
+
+                </span>
+
+                {% endif %}
+
+            </td>
+
+            <td>
+
+                {{ provider.description }}
+
+            </td>
+
+            <td>
+
+                {% if provider.available %}
+
+                <a
+                    href="{{ url_for('cloud.azure_dashboard') }}"
+                    class="btn btn-primary">
+
+                    Manage
+
+                </a>
+
+                {% else %}
+
+                <button
+                    class="btn btn-secondary"
+                    disabled>
+
+                    Coming Soon
+
+                </button>
+
+                {% endif %}
+
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

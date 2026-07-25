@@ -1,0 +1,275 @@
+{% extends "layouts/dashboard_base.html" %}
+
+{% block title %}Deployments{% endblock %}
+
+{% block content %}
+
+<div class="dashboard-content">
+
+    <div class="overview">
+
+        <h3>Deployments</h3>
+
+        <p>Monitor all application deployments.</p>
+
+    </div>
+
+    <div class="panel">
+
+        <div class="panel-header">
+
+            <h4>Deployment History</h4>
+
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
+
+    <form method="GET" style="display:flex;gap:10px;width:420px;">
+
+        <input
+            type="text"
+            name="search"
+            class="form-control"
+            placeholder="Search deployments..."
+            value="{{ search }}">
+
+        <button
+            class="btn btn-primary"
+            type="submit">
+
+            <i class="bi bi-search"></i>
+
+        </button>
+
+        {% if search %}
+
+        <a href="{{ url_for('deployments.index') }}"
+           class="btn btn-secondary">
+
+            Clear
+
+        </a>
+
+        {% endif %}
+
+    </form>
+
+    <strong>
+
+        {{ deployments.total }} Deployment(s)
+
+    </strong>
+
+</div>
+
+        <table class="deploy-table">
+
+            <thead>
+
+                <tr>
+
+                    <th>Project</th>
+                    <th>Environment</th>
+                    <th>Status</th>
+                    <th>Progress</th>
+                    <th>Created</th>
+                    <th>Actions</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+            {% for deployment in deployments.items %}
+
+                <tr>
+
+                    <!-- Project -->
+                    <td>{{ deployment.project.name }}</td>
+
+                    <!-- Environment -->
+                    <td>{{ deployment.environment }}</td>
+
+                    <!-- Status -->
+                    <td>
+
+                        {% if deployment.status == "Pending" %}
+
+                            <span class="badge bg-warning text-dark">
+                                Pending
+                            </span>
+
+                        {% elif deployment.status == "Running" %}
+
+                            <span class="badge bg-primary">
+                                Running
+                            </span>
+
+                        {% elif deployment.status == "Success" %}
+
+                            <span class="badge bg-success">
+                                Success
+                            </span>
+
+                        {% else %}
+
+                            <span class="badge bg-danger">
+                                Failed
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+
+                    <!-- Progress -->
+                    <td>
+
+                        <div class="deploy-progress">
+
+                            <div class="deploy-progress-bar"
+                                 style="width: {{ deployment.progress }}%;">
+
+                                {{ deployment.progress }}%
+
+                            </div>
+
+                        </div>
+
+                    </td>
+
+                    <!-- Created -->
+                    <td>
+
+                        {{ deployment.created_at.strftime("%d %b %Y %H:%M") }}
+
+                    </td>
+
+                    <!-- Actions -->
+                    <td>
+
+                        {% if deployment.status == "Pending" %}
+
+                            <a href="{{ url_for('deployments.start_deployment', id=deployment.id) }}"
+                               class="btn btn-warning btn-sm">
+
+                                ▶ Start
+
+                            </a>
+
+                        {% elif deployment.status == "Running" %}
+
+                            <a href="{{ url_for('deployments.complete_deployment', id=deployment.id) }}"
+                               class="btn btn-success btn-sm">
+
+                                ✔ Complete
+
+                            </a>
+
+                        {% else %}
+
+                            <button class="btn btn-secondary btn-sm">
+
+                                📄 Logs
+
+                            </button>
+
+                        {% endif %}
+
+                    </td>
+                    </tr>
+
+            {% else %}
+
+                <tr>
+
+                    <td colspan="6" class="text-center">
+
+                        No deployments found.
+
+                    </td>
+
+                </tr>
+            {% endfor %}
+           
+            </tbody>
+
+        </table>
+ 
+         {% if deployments.pages > 1 %}
+
+<nav class="mt-4 d-flex justify-content-center">
+
+    <ul class="pagination justify-content-center">
+
+        {% if deployments.has_prev %}
+
+        <li class="page-item">
+
+            <a class="page-link"
+               href="{{ url_for(
+                    'deployments.index',
+                    page=deployments.prev_num,
+                    search=search
+               ) }}">
+
+                Previous
+
+            </a>
+
+        </li>
+
+        {% endif %}
+
+        {% for page_num in deployments.iter_pages() %}
+
+            {% if page_num %}
+
+            <li class="page-item {% if page_num==deployments.page %}active{% endif %}">
+
+                <a class="page-link"
+                   href="{{ url_for(
+                        'deployments.index',
+                        page=page_num,
+                        search=search
+                   ) }}">
+
+                    {{ page_num }}
+
+                </a>
+
+            </li>
+
+            {% endif %}
+
+        {% endfor %}
+
+        {% if deployments.has_next %}
+
+        <li class="page-item">
+
+            <a class="page-link"
+               href="{{ url_for(
+                    'deployments.index',
+                    page=deployments.next_num,
+                    search=search
+               ) }}">
+
+                Next
+
+            </a>
+
+        </li>
+
+        {% endif %}
+
+    </ul>
+
+</nav>
+
+{% endif %}
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,42 @@
+{% extends "layouts/dashboard_base.html" %}
+
+{% block title %}Container Logs{% endblock %}
+
+{% block content %}
+
+<div class="dashboard-content">
+
+    <div class="overview">
+
+        <h3>Docker Container Logs</h3>
+
+        <p>Live logs from the selected Docker container.</p>
+
+    </div>
+
+    <div class="panel">
+
+        <div class="panel-header">
+
+            <h4>Container ID</h4>
+
+            <span>{{ container_id[:12] }}</span>
+
+        </div>
+
+        <pre class="log-box">{{ logs }}</pre>
+
+        <br>
+
+        <a href="{{ url_for('docker.index') }}"
+           class="btn btn-primary">
+
+            ← Back to Docker
+
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

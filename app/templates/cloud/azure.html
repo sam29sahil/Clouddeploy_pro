@@ -1,0 +1,905 @@
+{% extends "layouts/dashboard_base.html" %}
+
+{% block title %}Azure Cloud{% endblock %}
+
+{% block content %}
+
+<div class="dashboard-content">
+
+<!-- =======================================================
+                        HERO BANNER
+======================================================= -->
+
+<section class="hero-banner">
+
+    <div>
+
+        <span class="hero-badge">
+
+            <i class="bi bi-microsoft"></i>
+
+            Microsoft Azure
+
+        </span>
+
+        <h1>
+
+            Azure Cloud Dashboard
+
+        </h1>
+
+        <p>
+
+            Monitor and manage Azure Virtual Machines,
+            Resource Groups, Networking and Cloud
+            Infrastructure in real time.
+
+        </p>
+
+    </div>
+
+    <div class="hero-actions">
+
+        <a href="{{ url_for('cloud.azure_dashboard') }}"
+           class="btn btn-primary">
+
+            <i class="bi bi-arrow-repeat"></i>
+
+            Refresh
+
+        </a>
+
+    </div>
+
+</section>
+
+<!-- =======================================================
+                    AZURE STATISTICS
+======================================================= -->
+
+<div class="stats-grid">
+
+{% with
+title="Subscription",
+value="Connected",
+icon="bi bi-cloud-check-fill",
+color="blue",
+trend="Azure",
+description="Cloud Subscription"
+%}
+{% include "includes/stat_card.html" %}
+{% endwith %}
+
+{% with
+title="Resource Groups",
+value=resource_groups|length,
+icon="bi bi-folder-fill",
+color="green",
+trend="Live",
+description="Azure Resources"
+%}
+{% include "includes/stat_card.html" %}
+{% endwith %}
+
+{% with
+title="Virtual Machines",
+value=virtual_machines|length,
+icon="bi bi-hdd-network-fill",
+color="cyan",
+trend=vm_status,
+description="Azure Compute"
+%}
+{% include "includes/stat_card.html" %}
+{% endwith %}
+
+{% with
+title="Public IPs",
+value=public_ips|length,
+icon="bi bi-globe2",
+color="orange",
+trend="Assigned",
+description="Networking"
+%}
+{% include "includes/stat_card.html" %}
+{% endwith %}
+
+</div>
+
+<!-- =======================================================
+                    DASHBOARD PANELS
+======================================================= -->
+
+<div class="dashboard-panels">
+
+<!-- =======================================================
+                    AZURE VM
+======================================================= -->
+
+<div class="panel">
+
+    <div class="panel-header">
+
+        <h4>
+
+            Azure Virtual Machine
+
+        </h4>
+
+        <span class="status-badge success">
+
+            {{ vm_status }}
+
+        </span>
+
+    </div>
+
+{% if virtual_machines %}
+
+    <div class="health-item">
+
+        <span>
+
+            Virtual Machine
+
+        </span>
+
+        <strong>
+
+            {{ virtual_machines[0].name }}
+
+        </strong>
+
+    </div>
+
+    <div class="health-item">
+
+        <span>
+
+            Region
+
+        </span>
+
+        <strong>
+
+            {{ virtual_machines[0].location }}
+
+        </strong>
+
+    </div>
+
+{% if public_ips %}
+
+    <div class="health-item">
+
+        <span>
+
+            Public IP
+
+        </span>
+
+        <strong>
+
+            {{ public_ips[0].ip_address or "Unavailable" }}
+
+        </strong>
+
+    </div>
+
+{% endif %}
+
+{% else %}
+
+<p>No Azure Virtual Machines Found.</p>
+
+{% endif %}
+
+
+
+<hr>
+
+<div class="hero-actions">
+
+<a href="{{ url_for('cloud.azure_start') }}"
+class="btn btn-success azure-action"
+data-action="Starting">
+
+<i class="bi bi-play-fill"></i>
+
+ <span>Start</span>
+</a>
+
+<a href="{{ url_for('cloud.azure_stop') }}"
+   class="btn btn-danger azure-action"
+   data-action="Stopping">
+
+    <i class="bi bi-stop-fill"></i>
+    <span>Stop</span>
+
+</a>
+
+
+<a href="{{ url_for('cloud.azure_restart') }}"
+   class="btn btn-warning azure-action"
+   data-action="Restarting">
+
+    <i class="bi bi-arrow-clockwise"></i>
+    <span>Restart</span>
+
+</a>
+    <a href="{{ url_for('cloud.azure_dashboard') }}"
+       class="btn btn-primary">
+
+        <i class="bi bi-arrow-clockwise"></i>
+
+        Refresh Resources
+
+    </a>
+
+</div>
+
+</div>
+<div class="panel">
+
+    <div class="panel-header">
+
+        <h4>Azure Monitor</h4>
+
+        {% if vm_status == "VM running" %}
+
+            <span class="status-badge success">
+                🟢 Running
+            </span>
+
+        {% elif vm_status in ["VM stopped", "VM deallocated"] %}
+
+            <span class="status-badge danger">
+                🔴 Stopped
+            </span>
+
+        {% elif vm_status == "VM starting" %}
+
+            <span class="status-badge warning">
+                🟡 Starting
+            </span>
+
+        {% elif vm_status == "VM stopping" %}
+
+            <span class="status-badge warning">
+                🟠 Stopping
+            </span>
+
+        {% else %}
+
+            <span class="status-badge">
+                {{ vm_status }}
+            </span>
+
+        {% endif %}
+
+    </div>
+
+    <div class="health-item">
+
+        <span>Authentication</span>
+
+        <strong style="color:#22C55E;">
+            Connected
+        </strong>
+
+    </div>
+
+    <div class="health-item">
+
+        <span>VM Status</span>
+
+        <strong>
+
+            {{ vm_status }}
+
+        </strong>
+
+    </div>
+
+    <div class="health-item">
+
+        <span>Azure SDK</span>
+
+        <strong style="color:#22C55E;">
+            Connected
+        </strong>
+
+    </div>
+
+    <div class="health-item">
+
+        <span>Subscription</span>
+
+        <strong>
+
+            {{ subscription[:12] }}...
+
+        </strong>
+
+    </div>
+
+</div>
+<!-- =======================================================
+                    AZURE INFORMATION
+======================================================= -->
+
+<div class="panel">
+
+    <div class="panel-header">
+
+        <h4>
+
+            Azure Information
+
+        </h4>
+
+        <span class="status-badge success">
+
+            Connected
+
+        </span>
+
+    </div>
+
+    <div class="health-item">
+
+        <span>
+
+            Subscription
+
+        </span>
+
+        <strong>
+
+            {{ subscription[:12] }}...
+
+        </strong>
+
+    </div>
+
+    <div class="health-item">
+
+        <span>
+
+            Cloud Provider
+
+        </span>
+
+        <strong>
+
+            Microsoft Azure
+
+        </strong>
+
+    </div>
+
+    <div class="health-item">
+
+        <span>
+
+            Resource Groups
+
+        </span>
+
+        <strong>
+
+            {{ resource_groups|length }}
+
+        </strong>
+
+    </div>
+
+    <div class="health-item">
+
+        <span>
+
+            Virtual Machines
+
+        </span>
+
+        <strong>
+
+            {{ virtual_machines|length }}
+
+        </strong>
+
+    </div>
+
+    <div class="health-item">
+
+        <span>
+
+            Public IPs
+
+        </span>
+
+        <strong>
+
+            {{ public_ips|length }}
+
+        </strong>
+
+    </div>
+
+</div>
+
+<!-- =======================================================
+                    AZURE SERVICES
+======================================================= -->
+
+<div class="panel">
+
+    <div class="panel-header">
+
+        <h4>
+
+            Azure Services
+
+        </h4>
+
+        <span class="status-badge success">
+
+            Active
+
+        </span>
+
+    </div>
+
+    <ul class="activity-list">
+
+        <li>
+
+            <span class="activity-dot green"></span>
+
+            Azure Virtual Machines
+
+        </li>
+
+        <li>
+
+            <span class="activity-dot blue"></span>
+
+            Azure Resource Groups
+
+        </li>
+
+        <li>
+
+            <span class="activity-dot cyan"></span>
+
+            Azure Networking
+
+        </li>
+
+        <li>
+
+            <span class="activity-dot orange"></span>
+
+            Public IP Addresses
+
+        </li>
+
+        <li>
+
+            <span class="activity-dot green"></span>
+
+            Azure Authentication
+
+        </li>
+
+    </ul>
+
+</div>
+
+<!-- =======================================================
+                RESOURCE GROUPS
+======================================================= -->
+
+<div class="panel">
+
+    <div class="panel-header">
+
+        <h4>
+
+            Resource Groups
+
+        </h4>
+
+        <span class="status-badge success">
+
+            {{ resource_groups|length }}
+
+        </span>
+
+    </div>
+
+{% if resource_groups %}
+
+{% for rg in resource_groups %}
+
+    <div class="health-item">
+
+        <span>
+
+            <i class="bi bi-folder-fill"></i>
+
+            {{ rg.name }}
+
+        </span>
+
+        <strong>
+
+            {{ rg.location }}
+
+        </strong>
+
+    </div>
+
+{% endfor %}
+
+{% else %}
+
+<p>
+
+No Resource Groups Found.
+
+</p>
+
+{% endif %}
+
+</div>
+
+<!-- =======================================================
+                AZURE MONITOR
+======================================================= -->
+
+<div class="panel">
+
+    <div class="panel-header">
+
+        <h4>
+
+            Azure Monitor
+
+        </h4>
+
+        <span class="status-badge success">
+
+            Live
+
+        </span>
+
+    </div>
+
+    <div class="health-item">
+
+        <span>
+
+            Authentication
+
+        </span>
+
+        <strong style="color:#22C55E;">
+
+            Connected
+
+        </strong>
+
+    </div>
+
+    <div class="health-item">
+
+        <span>
+
+            VM Status
+
+        </span>
+
+        <strong>
+
+            {{ vm_status }}
+
+        </strong>
+
+    </div>
+
+    <div class="health-item">
+
+        <span>
+
+            Azure SDK
+
+        </span>
+
+        <strong>
+
+            Connected
+
+        </strong>
+
+    </div>
+
+    <div class="health-item">
+
+        <span>
+
+            Subscription
+
+        </span>
+
+        <strong>
+
+            Active
+
+        </strong>
+
+    </div>
+
+</div>
+<!-- =======================================================
+                    AZURE RESOURCES
+======================================================= -->
+
+<div class="panel" style="grid-column:1 / -1;">
+
+    <div class="panel-header">
+
+        <h4>
+
+            Azure Resources
+
+        </h4>
+
+        <span class="status-badge success">
+
+            {{ (resource_groups|length) + (virtual_machines|length) + (public_ips|length) }}
+            Resources
+
+        </span>
+
+    </div>
+
+    <table class="deploy-table">
+
+        <thead>
+
+            <tr>
+
+                <th>Name</th>
+
+                <th>Type</th>
+
+                <th>Status</th>
+
+                <th>Location</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+        {% for vm in virtual_machines %}
+
+        <tr>
+
+            <td>{{ vm.name }}</td>
+
+            <td>Virtual Machine</td>
+
+            <td>
+
+                <span class="status success">
+
+                    {{ vm_status }}
+
+                </span>
+
+            </td>
+
+            <td>{{ vm.location }}</td>
+
+        </tr>
+
+        {% endfor %}
+
+        {% for rg in resource_groups %}
+
+        <tr>
+
+            <td>{{ rg.name }}</td>
+
+            <td>Resource Group</td>
+
+            <td>
+
+                <span class="status success">
+
+                    Available
+
+                </span>
+
+            </td>
+
+            <td>{{ rg.location }}</td>
+
+        </tr>
+
+        {% endfor %}
+
+        {% for ip in public_ips %}
+
+        <tr>
+
+            <td>{{ ip.name }}</td>
+
+            <td>Public IP</td>
+
+            <td>
+
+                {% if ip.ip_address %}
+
+                <span class="status success">
+
+                    Assigned
+
+                </span>
+
+                {% else %}
+
+                <span class="status failed">
+
+                    Unassigned
+
+                </span>
+
+                {% endif %}
+
+            </td>
+
+            <td>{{ ip.location }}</td>
+
+        </tr>
+
+        {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+<!-- =======================================================
+                    RECENT AZURE ACTIVITY
+======================================================= -->
+
+<div class="panel" style="grid-column:1 / -1;">
+
+    <div class="panel-header">
+
+        <h4>
+
+            Recent Azure Activity
+
+        </h4>
+
+        <span class="status-badge success">
+
+            Live
+
+        </span>
+
+    </div>
+
+    <ul class="activity-list">
+
+        <li>
+
+            <span class="activity-dot green"></span>
+
+            Azure subscription connected successfully
+
+        </li>
+
+        <li>
+
+            <span class="activity-dot blue"></span>
+
+            Resource Groups synchronized
+
+        </li>
+
+        <li>
+
+            <span class="activity-dot cyan"></span>
+
+            Virtual Machines discovered
+
+        </li>
+
+        <li>
+
+            <span class="activity-dot orange"></span>
+
+            Public IP addresses synchronized
+
+        </li>
+
+        <li>
+
+            <span class="activity-dot green"></span>
+
+            VM status updated ({{ vm_status }})
+
+        </li>
+
+    </ul>
+
+</div>
+
+</div>
+
+<div id="azure-loading" class="azure-loading">
+
+    <div class="loading-box">
+
+        <div class="spinner-border text-primary" role="status"></div>
+
+        <h3>Processing Azure Operation</h3>
+
+        <p>
+
+            Please wait while Azure processes your request.
+
+            <br><br>
+
+            This may take 30–60 seconds.
+
+        </p>
+
+    </div>
+
+</div>
+</div>
+<!-- ==========================
+        AZURE TOAST
+========================== -->
+
+<div class="toast-container position-fixed top-0 end-0 p-3">
+
+    <div id="azureToast"
+         class="toast align-items-center text-bg-primary border-0"
+         role="alert">
+
+        <div class="d-flex">
+
+            <div class="toast-body">
+
+                Azure operation started...
+
+            </div>
+
+            <button type="button"
+                    class="btn-close btn-close-white me-2 m-auto"
+                    data-bs-dismiss="toast">
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+
+{% block scripts %}
+
+<script src="{{ url_for('static', filename='js/azure.js') }}"></script>
+
+{% endblock %}
+

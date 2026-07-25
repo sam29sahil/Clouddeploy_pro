@@ -1,0 +1,303 @@
+{% extends "layouts/dashboard_base.html" %}
+
+{% block title %}Container Details{% endblock %}
+
+{% block content %}
+
+<div class="dashboard-content">
+
+    <div class="overview">
+
+        <h3>Container Details</h3>
+
+        <p>
+
+            Detailed Docker container information.
+
+        </p>
+
+    </div>
+
+    <div class="panel">
+
+        <div class="panel-header">
+
+            <h4>
+
+                {{ container.name }}
+
+            </h4>
+
+            {% if container.status == "running" %}
+
+                <span class="status-badge success">
+
+                    Running
+
+                </span>
+
+            {% else %}
+
+                <span class="status-badge">
+
+                    {{ container.status|capitalize }}
+
+                </span>
+
+            {% endif %}
+
+        </div>
+
+        <div class="health-item">
+
+            <span>Container ID</span>
+
+            <strong>
+
+                {{ container.short_id }}
+
+            </strong>
+
+        </div>
+
+        <div class="health-item">
+
+            <span>Image</span>
+
+            <strong>
+
+                {{ container.image }}
+
+            </strong>
+
+        </div>
+
+        <div class="health-item">
+
+            <span>Created</span>
+
+            <strong>
+
+                {{ container.created }}
+
+            </strong>
+
+        </div>
+
+        <div class="health-item">
+
+            <span>Restart Policy</span>
+
+            <strong>
+
+                {{ container.restart_policy }}
+
+            </strong>
+
+        </div>
+
+        <div class="health-item">
+
+            <span>Command</span>
+
+            <strong>
+
+                {{ container.command }}
+
+            </strong>
+
+        </div>
+
+        <hr>
+        <div class="panel-header">
+
+    <h4>
+
+        <i class="bi bi-diagram-3-fill"></i>
+
+        Network & Ports
+
+    </h4>
+
+</div>
+
+<div class="health-item">
+
+    <span>Ports</span>
+
+    <div>
+
+        {% if container.ports %}
+
+            {% for port, value in container.ports.items() %}
+
+                <span class="badge bg-primary me-2">
+
+                    {{ port }}
+
+                </span>
+
+            {% endfor %}
+
+        {% else %}
+
+            <strong>-</strong>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+<hr>
+
+<div class="panel-header">
+
+    <h4>
+
+        <i class="bi bi-gear-fill"></i>
+
+        Environment Variables
+
+    </h4>
+
+</div>
+
+{% if container.environment %}
+
+<div class="table-responsive">
+
+<table class="deploy-table">
+
+    <thead>
+
+        <tr>
+
+            <th>Variable</th>
+
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+    {% for env in container.environment %}
+
+        <tr>
+
+            <td>
+
+                <code>{{ env }}</code>
+
+            </td>
+
+        </tr>
+
+    {% endfor %}
+
+    </tbody>
+
+</table>
+
+</div>
+
+{% else %}
+
+<p class="text-muted">
+
+    No environment variables.
+
+</p>
+
+{% endif %}
+
+<hr>
+
+<div class="panel-header">
+
+    <h4>
+
+        <i class="bi bi-hdd-stack-fill"></i>
+
+        Mounted Volumes
+
+    </h4>
+
+</div>
+
+{% if container.mounts %}
+
+<table class="deploy-table">
+
+    <thead>
+
+        <tr>
+
+            <th>Source</th>
+
+            <th>Destination</th>
+
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+    {% for mount in container.mounts %}
+
+        <tr>
+
+            <td>
+
+                {{ mount.Source }}
+
+            </td>
+
+            <td>
+
+                {{ mount.Destination }}
+
+            </td>
+
+        </tr>
+
+    {% endfor %}
+
+    </tbody>
+
+</table>
+
+{% else %}
+
+<p class="text-muted">
+
+    No mounted volumes.
+
+</p>
+
+{% endif %}
+
+<div
+    style="
+        margin-top:30px;
+        display:flex;
+        justify-content:flex-end;
+    ">
+
+    <a
+        href="{{ url_for('docker.index') }}"
+        class="btn btn-primary">
+
+        <i class="bi bi-arrow-left"></i>
+
+        Back to Containers
+
+    </a>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

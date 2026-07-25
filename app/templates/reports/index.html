@@ -1,0 +1,185 @@
+{% extends "layouts/dashboard_base.html" %}
+
+{% block title %}Reports{% endblock %}
+
+{% block content %}
+
+<div class="dashboard-content">
+
+    <section class="overview">
+
+        <h2>Enterprise Reports</h2>
+
+        <p>
+            Generate professional reports for deployments,
+            Docker containers and infrastructure monitoring.
+        </p>
+
+    </section>
+
+    <div class="stats-grid">
+
+        <div class="stat-card">
+
+            <i class="bi bi-file-earmark-pdf-fill stat-icon blue"></i>
+
+            <h4>Enterprise PDF</h4>
+
+            <p>Complete deployment report.</p>
+
+            <br>
+
+            <a href="{{ url_for('reports.download_pdf') }}"
+               class="btn btn-primary">
+               <i class="bi bi-file-earmark-pdf-fill"></i>
+
+            Generate Enterprise PDF
+
+            </a>
+
+        </div>
+
+        <div class="stat-card">
+
+            <i class="bi bi-file-earmark-spreadsheet-fill stat-icon green"></i>
+
+            <h4>CSV Export</h4>
+
+            <p>Deployment history export.</p>
+
+            <br>
+
+            <a href="{{ url_for('reports.export_csv') }}" class="btn btn-success">
+
+                Export to CSV
+
+            </a>
+
+        </div>
+
+        <div class="stat-card">
+
+            <i class="bi bi-box-seam-fill stat-icon cyan"></i>
+
+            <h4>Docker Report</h4>
+
+            <p>Container information.</p>
+
+            <br>
+
+            <a href="{{ url_for('reports.docker_report') }}" class="btn btn-info">
+                <i class="bi bi-box-seam"></i>
+                Docker Report
+
+            </a>
+
+        </div>
+
+        <div class="stat-card">
+
+            <i class="bi bi-cpu-fill stat-icon orange"></i>
+
+            <h4>System Report</h4>
+
+            <p>Monitoring summary.</p>
+
+            <br>
+
+            <a  href="{{ url_for('reports.system_report') }}"
+            class="btn btn-warning">
+<i class="bi bi-cpu-fill"></i>
+                System Report
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="panel">
+
+        <div class="panel-header">
+
+            <h4>Enterprise Reporting</h4>
+
+        </div>
+
+        <table class="deploy-table">
+
+            <thead>
+
+                <tr>
+
+                    <th>Report</th>
+                    <th>Status</th>
+                    <th>Version</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                <tr>
+
+                    <td>Enterprise PDF</td>
+
+                    <td>
+
+                        <span class="status-badge success">
+
+                            Available
+
+                        </span>
+
+                    </td>
+
+                    <td>2.0</td>
+
+                </tr>
+
+                <tr>
+
+                    <td>CSV Export</td>
+
+                    <td>
+
+                        <span class="status-badge pending">
+
+                            Available
+
+                        </span>
+
+                    </td>
+
+                    <td>2.0</td>
+
+                </tr>
+
+                <tr>
+
+                    <td>Docker Report</td>
+
+                    <td>
+
+                        <span class="status-badge pending">
+
+                            Available
+
+                        </span>
+
+                    </td>
+
+                    <td>2.0</td>
+
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

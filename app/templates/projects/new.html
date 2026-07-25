@@ -1,0 +1,43 @@
+{% extends "layouts/dashboard_base.html" %}
+
+{% block title %}New Project{% endblock %}
+
+{% block content %}
+
+<div class="dashboard-content">
+
+    <div class="overview">
+
+        <h3>Create New Project</h3>
+
+        <p>Add a new cloud deployment project.</p>
+
+    </div>
+
+    <form method="POST">
+
+        {{ form.hidden_tag() }}
+
+        <div class="mb-3">
+
+            {{ form.name.label(class="form-label") }}
+
+            {{ form.name(class="form-control") }}
+
+        </div>
+
+        <div class="mb-3">
+
+            {{ form.description.label(class="form-label") }}
+
+            {{ form.description(class="form-control", rows="5") }}
+
+        </div>
+
+        {{ form.submit(class="btn btn-primary") }}
+
+    </form>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,202 @@
+/* ===========================
+   CloudDeploy Pro Report
+=========================== */
+
+@page{
+    size:A4;
+    margin:25mm;
+}
+
+body{
+
+    font-family:Arial, Helvetica, sans-serif;
+
+    color:#1E293B;
+
+    font-size:13px;
+
+    line-height:1.6;
+
+}
+
+.report{
+
+    width:100%;
+
+}
+
+.report-header{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    border-bottom:3px solid #2563EB;
+
+    padding-bottom:20px;
+
+    margin-bottom:30px;
+
+}
+
+.logo img{
+
+    width:80px;
+
+}
+
+.report-header h1{
+
+    color:#2563EB;
+
+    margin:0;
+
+    font-size:32px;
+
+}
+
+.report-header h2{
+
+    margin-top:5px;
+
+    color:#64748B;
+
+    font-weight:500;
+
+}
+
+.report-info{
+
+    margin-bottom:35px;
+
+}
+
+.report-info table{
+
+    width:100%;
+
+    border-collapse:collapse;
+
+}
+
+.report-info td{
+
+    padding:8px;
+
+}
+
+.summary-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(4,1fr);
+
+    gap:15px;
+
+    margin:20px 0;
+
+}
+
+.summary-card{
+
+    border:1px solid #CBD5E1;
+
+    border-radius:10px;
+
+    padding:18px;
+
+    text-align:center;
+
+    background:#F8FAFC;
+
+}
+
+.summary-card h4{
+
+    margin:0;
+
+    color:#64748B;
+
+    font-size:14px;
+
+}
+
+.summary-card span{
+
+    display:block;
+
+    margin-top:10px;
+
+    font-size:28px;
+
+    font-weight:bold;
+
+    color:#2563EB;
+
+}
+
+.report-table{
+
+    width:100%;
+
+    border-collapse:collapse;
+
+    margin-top:20px;
+
+    margin-bottom:30px;
+
+}
+
+.report-table th{
+
+    background:#2563EB;
+
+    color:white;
+
+    padding:12px;
+
+    text-align:left;
+
+}
+
+.report-table td{
+
+    border:1px solid #CBD5E1;
+
+    padding:10px;
+
+}
+
+.report-table tr:nth-child(even){
+
+    background:#F8FAFC;
+
+}
+
+h3{
+
+    color:#2563EB;
+
+    margin-top:35px;
+
+}
+
+.report-footer{
+
+    margin-top:60px;
+
+    text-align:center;
+
+    color:#64748B;
+
+    font-size:12px;
+
+}
+
+hr{
+
+    margin-bottom:20px;
+
+}

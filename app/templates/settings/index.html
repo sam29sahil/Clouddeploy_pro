@@ -1,0 +1,403 @@
+{% extends "layouts/dashboard_base.html" %}
+
+{% block title %}Settings{% endblock %}
+
+{% block content %}
+
+<div class="dashboard-content settings-page">
+
+    <!-- =========================
+         Panels
+    ========================== -->
+
+    <div class="dashboard-panels">
+        <!-- =========================
+     Profile Settings
+========================== -->
+
+<div class="panel">
+
+    <div class="panel-header">
+
+        <h4>
+
+            <i class="bi bi-person-fill"></i>
+
+            Profile Settings
+
+        </h4>
+
+        <span class="status-badge success">
+
+            Active
+
+        </span>
+
+    </div>
+
+    <form id="profileForm" method="POST">
+
+        {{ profile_form.hidden_tag() }}
+
+        <div class="health-item">
+
+            <span>Full Name</span>
+
+            {{ profile_form.name(class="form-control") }}
+
+        </div>
+
+        <br>
+
+        <div class="health-item">
+
+            <span>Email Address</span>
+
+            {{ profile_form.email(class="form-control") }}
+
+        </div>
+
+        <br>
+
+        {{ profile_form.submit(class="btn btn-primary") }}
+
+    </form>
+
+</div>
+
+<!-- =========================
+     Account Information
+========================== -->
+
+<div class="panel">
+
+    <div class="panel-header">
+
+        <h4>
+
+            <i class="bi bi-person-vcard-fill"></i>
+
+            Account Information
+
+        </h4>
+
+    </div>
+
+    <div class="health-item">
+
+        <span>Name</span>
+
+        <strong>
+
+            {{ current_user.name }}
+
+        </strong>
+
+    </div>
+
+    <div class="health-item">
+
+        <span>Email</span>
+
+        <strong>
+
+            {{ current_user.email }}
+
+        </strong>
+
+    </div>
+
+    <div class="health-item">
+
+        <span>User ID</span>
+
+        <strong>
+
+            #{{ current_user.id }}
+
+        </strong>
+
+    </div>
+
+    <div class="health-item">
+
+        <span>Status</span>
+
+        <strong style="color:#22C55E;">
+
+            Active
+
+        </strong>
+
+    </div>
+
+</div>  
+
+<!-- =========================
+     Change Password
+========================== -->
+
+<div class="panel">
+
+    <div class="panel-header">
+
+        <h4>
+            <i class="bi bi-shield-lock-fill"></i>
+            Change Password
+        </h4>
+
+    </div>
+
+    <form method="POST">
+
+        {{ password_form.hidden_tag() }}
+
+        <div class="mb-3">
+
+            <label class="form-label">
+                Current Password
+            </label>
+
+            {{ password_form.current_password(
+                class="form-control"
+            ) }}
+
+        </div>
+
+        <div class="mb-3">
+
+            <label class="form-label">
+                New Password
+            </label>
+
+            {{ password_form.new_password(
+                class="form-control"
+            ) }}
+
+        </div>
+
+        <div class="mb-3">
+
+            <label class="form-label">
+                Confirm Password
+            </label>
+
+            {{ password_form.confirm_password(
+                class="form-control"
+            ) }}
+
+        </div>
+
+        {{ password_form.password_submit(
+            class="btn btn-primary"
+        ) }}
+
+    </form>
+
+</div>
+
+
+<!-- =========================
+     Notification Preferences
+========================== -->
+
+<div class="panel">
+
+    <div class="panel-header">
+
+        <h4>
+
+            <i class="bi bi-bell-fill"></i>
+
+            Notification Preferences
+
+        </h4>
+
+        <span class="status-badge success">
+
+            Enabled
+
+        </span>
+
+    </div>
+
+    <form method="POST">
+
+        {{ notification_form.hidden_tag() }}
+
+        <div class="form-check form-switch mb-3">
+
+            {{ notification_form.email_notifications(
+                class="form-check-input"
+            ) }}
+
+            <label class="form-check-label">
+
+                Email Notifications
+
+            </label>
+
+        </div>
+
+        <div class="form-check form-switch mb-3">
+
+            {{ notification_form.deployment_alerts(
+                class="form-check-input"
+            ) }}
+
+            <label class="form-check-label">
+
+                Deployment Alerts
+
+            </label>
+
+        </div>
+
+        <div class="form-check form-switch mb-4">
+
+            {{ notification_form.docker_alerts(
+                class="form-check-input"
+            ) }}
+
+            <label class="form-check-label">
+
+                Docker Alerts
+
+            </label>
+
+        </div>
+
+        {{ notification_form.notification_submit(
+            class="btn btn-success"
+        ) }}
+
+    </form>
+
+</div>
+
+
+<!-- =========================
+     Security Information
+========================== -->
+
+<div class="panel">
+
+    <div class="panel-header">
+
+        <h4>
+
+            <i class="bi bi-shield-check"></i>
+
+            Security Information
+
+        </h4>
+
+        <span class="status-badge success">
+
+            Protected
+
+        </span>
+
+    </div>
+
+    <div class="health-item">
+
+        <span>Account Status</span>
+
+        <strong style="color:#22C55E;">
+
+            {{ "Active" if current_user.is_active else "Inactive" }}
+
+        </strong>
+
+    </div>
+
+    <div class="health-item">
+
+        <span>Member Since</span>
+
+        <strong>
+
+            {{ current_user.created_at.strftime("%d %b %Y") }}
+
+        </strong>
+
+    </div>
+
+    <div class="health-item">
+
+        <span>Last Login</span>
+
+        <strong>
+
+            {% if current_user.last_login %}
+                {{ current_user.last_login.strftime("%d %b %Y %I:%M %p") }}
+            {% else %}
+                Never
+            {% endif %}
+
+        </strong>
+
+    </div>
+
+    <div class="health-item">
+
+        <span>Password Status</span>
+
+        <strong style="color:#22C55E;">
+
+            Protected
+
+        </strong>
+
+    </div>
+
+    <div class="health-item">
+
+        <span>Two-Factor Authentication</span>
+
+        <strong style="color:#F59E0B;">
+
+            Coming Soon
+
+        </strong>
+
+    </div>
+
+</div>
+<!-- =========================
+     Danger Zone
+========================== -->
+
+<div class="panel">
+
+    <div class="panel-header">
+
+        <h4 style="color:#ef4444;">
+
+            <i class="bi bi-exclamation-triangle-fill"></i>
+
+            Danger Zone
+
+        </h4>
+
+    </div>
+
+    <p class="text-muted">
+
+        Permanently delete your account and all associated data.
+        This action cannot be undone.
+
+    </p>
+
+    <form method="POST"
+          onsubmit="return confirm('Are you sure you want to delete your account? This action cannot be undone.');">
+
+        {{ delete_form.hidden_tag() }}
+
+        {{ delete_form.delete_submit(class="btn btn-danger") }}
+
+    </form>
+
+</div>
+{% endblock %}
