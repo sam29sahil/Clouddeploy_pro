@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: clouddeploy-pro
+    env: python
+
+    buildCommand: pip install -r requirements.txt
+
+    startCommand: gunicorn "run:app"
+
+    autoDeploy: true
