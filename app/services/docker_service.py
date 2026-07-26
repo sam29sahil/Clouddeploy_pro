@@ -18,39 +18,81 @@ def get_all_containers():
 
 
 def get_running_containers():
-    return client.containers.list()
+
+    if client is None:
+        return []
+
+    try:
+        return client.containers.list()
+    except Exception:
+        return []
 
 
 def get_container_count():
-    return len(client.containers.list(all=True))
+
+    if client is None:
+        return 0
+
+    try:
+        return len(client.containers.list(all=True))
+    except Exception:
+        return 0
 
 
 def get_running_container_count():
-    return len(client.containers.list())
 
+    if client is None:
+        return 0
+
+    try:
+        return len(client.containers.list())
+    except Exception:
+        return 0
 
 def get_container(container_id):
-    return client.containers.get(container_id)
 
+    if client is None:
+        return None
+
+    try:
+        return client.containers.get(container_id)
+    except Exception:
+        return None
 
 def stop_container(container_id):
-    get_container(container_id).stop()
 
+    container = get_container(container_id)
+
+    if container:
+        container.stop()
 
 def start_container(container_id):
-    get_container(container_id).start()
 
+    container = get_container(container_id)
+
+    if container:
+        container.start()
 
 def restart_container(container_id):
-    get_container(container_id).restart()
+
+    container = get_container(container_id)
+
+    if container:
+        container.restart()
 
 
 def get_container_logs(container_id):
-    return get_container(container_id).logs(
-        tail=100
-    ).decode("utf-8")
 
+    container = get_container(container_id)
+
+    if container is None:
+        return "Docker is unavailable."
+
+    return container.logs(tail=100).decode("utf-8")
 def get_container_info(container):
+
+    if container is None:
+        return {}
 
     container.reload()
 
@@ -77,14 +119,15 @@ def inspect_container(container_id):
 
     container = get_container(container_id)
 
+    if container is None:
+        return {}
+
     container.reload()
 
     return {
 
         "id": container.id,
-
         "short_id": container.short_id,
-
         "name": container.name,
 
         "image": (
@@ -94,17 +137,11 @@ def inspect_container(container_id):
         ),
 
         "status": container.status,
-
         "created": container.attrs["Created"],
-
         "command": container.attrs["Config"]["Cmd"],
-
         "environment": container.attrs["Config"]["Env"],
-
         "ports": container.attrs["NetworkSettings"]["Ports"],
-
         "mounts": container.attrs["Mounts"],
-
         "restart_policy": (
             container.attrs["HostConfig"]["RestartPolicy"]["Name"]
         ),
