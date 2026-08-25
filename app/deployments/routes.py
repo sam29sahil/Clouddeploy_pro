@@ -4,6 +4,7 @@ from flask_login import login_required, current_user
 from app import db
 from app.models import Deployment, Project
 from app.deployments import deployments
+from app.services.deployment_service import DeploymentService
 
 
 # ==========================
@@ -22,7 +23,6 @@ def index():
     )
 
     if search:
-
         query = query.join(Project).filter(
             Project.name.ilike(f"%{search}%")
         )
@@ -44,6 +44,7 @@ def index():
         deployments=deployment_list,
         search=search
     )
+
 
 # ==========================
 # Create Deployment
@@ -76,7 +77,7 @@ def deploy_project(project_id):
 
 
 # ==========================
-# Start Deployment
+# Start Real Deployment
 # ==========================
 
 @deployments.route("/start/<int:id>")
@@ -85,18 +86,65 @@ def start_deployment(id):
 
     deployment = Deployment.query.get_or_404(id)
 
+    # Security: deployment must belong to logged-in user
     if deployment.user_id != current_user.id:
         flash("Unauthorized access.", "danger")
         return redirect(url_for("deployments.index"))
 
-    deployment.status = "Running"
-    deployment.progress = 50
+    # Prevent duplicate deployment execution
+    if deployment.status == "Running":
+        flash("Deployment is already running.", "warning")
+        return redirect(url_for("deployments.index"))
 
-    db.session.commit()
+    # Make sure project exists
+    project = Project.query.get_or_404(
+        deployment.project_id
+    )
 
-    flash("Deployment started.", "success")
+    # Make sure project belongs to user
+    if project.user_id != current_user.id:
+        flash("Unauthorized access.", "danger")
+        return redirect(url_for("deployments.index"))
 
-    return redirect(url_for("deployments.index"))
+    # Check repository configuration
+    if not project.repository_url:
+        deployment.status = "Failed"
+        deployment.progress = 0
+        deployment.logs = (
+            deployment.logs or ""
+        ) + "\nDeployment failed: repository URL is missing."
+
+        db.session.commit()
+
+        flash(
+            "Deployment failed: repository URL is missing.",
+            "danger"
+        )
+
+        return redirect(url_for("deployments.index"))
+
+    # ==========================
+    # REAL DOCKER DEPLOYMENT
+    # ==========================
+
+    service = DeploymentService(deployment)
+
+    success = service.deploy()
+
+    if success:
+        flash(
+            "Deployment completed successfully!",
+            "success"
+        )
+    else:
+        flash(
+            "Deployment failed. Check deployment logs.",
+            "danger"
+        )
+
+    return redirect(
+        url_for("deployments.index")
+    )
 
 
 # ==========================
@@ -118,6 +166,9 @@ def complete_deployment(id):
 
     db.session.commit()
 
-    flash("Deployment completed successfully!", "success")
+    flash(
+        "Deployment completed successfully!",
+        "success"
+    )
 
     return redirect(url_for("deployments.index"))
