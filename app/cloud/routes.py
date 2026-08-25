@@ -60,28 +60,40 @@ def index():
     )
 
 
+from azure.identity import CredentialUnavailableError
+
 @cloud.route("/azure")
 @login_required
 def azure_dashboard():
 
-    subscription = get_subscription()
+    try:
 
-    resource_groups = get_resource_groups()
+        subscription = get_subscription()
+        resource_groups = get_resource_groups()
+        virtual_machines = get_virtual_machines()
+        public_ips = get_public_ips()
+        vm_status = get_vm_status()
 
-    virtual_machines = get_virtual_machines()
+    except Exception:
 
-    public_ips = get_public_ips()
+        flash(
+            "Azure services are unavailable in the hosted demo. Use the local application for Azure management.",
+            "warning"
+        )
 
-    vm_status = get_vm_status()
+        subscription = "Unavailable"
+        resource_groups = []
+        virtual_machines = []
+        public_ips = []
+        vm_status = "Unavailable"
 
     return render_template(
         "cloud/azure.html",
-
         subscription=subscription,
         resource_groups=resource_groups,
         virtual_machines=virtual_machines,
         public_ips=public_ips,
-        vm_status=vm_status
+        vm_status=vm_status,
     )
 
 @cloud.route("/azure/start")

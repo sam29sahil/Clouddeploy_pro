@@ -9,18 +9,43 @@ class Project(db.Model):
 
     id = db.Column(db.Integer, primary_key=True)
 
-    name = db.Column(db.String(120), nullable=False)
+    name = db.Column(
+        db.String(120),
+        nullable=False
+    )
 
-    description = db.Column(db.Text)
+    description = db.Column(
+        db.Text
+    )
 
-    created_at = db.Column(db.DateTime, default=datetime.utcnow)
+    repository_url = db.Column(
+        db.String(500),
+        nullable=True
+    )
+
+    branch = db.Column(
+        db.String(120),
+        default="main",
+        nullable=False
+    )
+
+    dockerfile_path = db.Column(
+        db.String(255),
+        default="Dockerfile",
+        nullable=False
+    )
+
+    created_at = db.Column(
+        db.DateTime,
+        default=datetime.utcnow
+    )
 
     deployments = db.relationship(
-    "Deployment",
-    backref="project",
-    lazy=True,
-    cascade="all, delete-orphan"
-   )
+        "Deployment",
+        backref="project",
+        lazy=True,
+        cascade="all, delete-orphan"
+    )
 
     user_id = db.Column(
         db.Integer,
