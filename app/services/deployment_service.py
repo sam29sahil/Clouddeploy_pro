@@ -6,7 +6,7 @@ import uuid
 from datetime import datetime
 
 from app import db
-from app.models.deployment import Deployment
+from app.models import Deployment, Project
 
 
 class DeploymentService:
@@ -249,7 +249,14 @@ class DeploymentService:
     def deploy(self):
         """Execute a complete Docker deployment."""
 
-        project = self.deployment.project
+        project = Project.query.get(
+            self.deployment.project_id
+        )
+
+        if not project:
+            raise ValueError(
+                "Deployment project could not be found."
+            )
 
         self.deployment.status = "Running"
         self.deployment.progress = 5

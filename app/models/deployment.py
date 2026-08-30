@@ -17,13 +17,6 @@ class Deployment(db.Model):
         db.ForeignKey("projects.id"),
         nullable=False
     )
-    
-    project = db.relationship(
-        "Project",
-        backref="deployments",
-        lazy=True
-    )
-
 
     user_id = db.Column(
         db.Integer,

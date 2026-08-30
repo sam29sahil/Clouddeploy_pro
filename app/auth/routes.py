@@ -10,11 +10,8 @@ from flask_login import login_user, logout_user, login_required
 from datetime import datetime
 
 from app import db
-
 from app.auth import auth
-
 from app.auth.forms import RegisterForm, LoginForm
-
 from app.models import User
 
 
@@ -31,9 +28,14 @@ def register():
 
         if existing_user:
 
-            flash("Email already exists.", "danger")
+            flash(
+                "Email already exists.",
+                "danger"
+            )
 
-            return redirect(url_for("auth.register"))
+            return redirect(
+                url_for("auth.register")
+            )
 
         hashed_password = generate_password_hash(
             form.password.data
@@ -42,11 +44,10 @@ def register():
         user = User(
             name=form.name.data,
             email=form.email.data,
-            password=hashed_password
+            password_hash=hashed_password
         )
 
         db.session.add(user)
-
         db.session.commit()
 
         flash(
@@ -54,7 +55,9 @@ def register():
             "success"
         )
 
-        return redirect(url_for("auth.login"))
+        return redirect(
+            url_for("auth.login")
+        )
 
     return render_template(
         "auth/register.html",
@@ -73,20 +76,28 @@ def login():
             email=form.email.data
         ).first()
 
-        if user and check_password_hash(
-            user.password,
-            form.password.data
-        ):
-            user.last_login = datetime.utcnow()
-            db.session.commit()
-            login_user(user)
+        # Make sure the user exists and has a password hash.
+        if user and user.password_hash:
 
-            flash(
-                "Welcome back!",
-                "success"
-            )
+            if check_password_hash(
+                user.password_hash,
+                form.password.data
+            ):
 
-            return redirect(url_for("dashboard.index"))
+                user.last_login = datetime.utcnow()
+
+                db.session.commit()
+
+                login_user(user)
+
+                flash(
+                    "Welcome back!",
+                    "success"
+                )
+
+                return redirect(
+                    url_for("dashboard.index")
+                )
 
         flash(
             "Invalid email or password.",
@@ -97,6 +108,7 @@ def login():
         "auth/login.html",
         form=form
     )
+
 
 @auth.route("/logout")
 @login_required
@@ -109,4 +121,6 @@ def logout():
         "success"
     )
 
-    return redirect(url_for("auth.login"))
+    return redirect(
+        url_for("auth.login")
+    )
